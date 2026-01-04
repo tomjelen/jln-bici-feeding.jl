@@ -101,6 +101,55 @@ begin
 	"""
 end
 
+# ╔═╡ ebe38999-f5a4-427d-a561-ef8e1b7d8a3f
+md"## Consumption calculator"
+
+# ╔═╡ 31fc87ed-d8c8-454b-8223-b872ed05d23b
+products = Dict(
+    "Energy Gel" => 22,
+	"Colombian bocadillo" => 22.5,
+    "Carb bottle (40g)" => 40,
+)
+
+# ╔═╡ d5821a54-4e7f-45f8-9345-f922b5926031
+md"#### What did you eat?"
+
+# ╔═╡ 7c4c70cf-93fd-437c-9768-47a597a86a46
+@bind quantities PlutoUI.combine() do Child
+    names = collect(keys(products))
+    inputs = map(names) do name
+        md"**$(name)** ($(products[name])g): $(Child(name, NumberField(0:20, default=0))) units."
+    end
+    md"""
+    $(inputs)
+    """
+end
+
+
+# ╔═╡ d013feb3-dc69-4ff7-9de6-7b0751a222d5
+begin
+	result = Dict(k => products[k] * quantities[Symbol(k)] for k in keys(products))
+	total_carbs = sum(values(result))
+
+	md"""
+	Total carbs consumed: **$(total_carbs)** grams.
+
+	Per hour: **$(floor(total_carbs / total_duration_hours))** grams.
+	"""
+end
+
+# ╔═╡ 5a16267f-a7b4-4c1d-9c42-172f4a725014
+md"
+# TODO / Next
+
+-  Feeding examples
+  - Pure gels (with/without 1 bottle)
+  - Pure bars (with/without 1 bottle)
+  - Colombian bocadillos mix
+  - Maybe a mixer where you can pick yourself
+- Show last 10 rides from strava
+"
+
 # ╔═╡ 00000000-0000-0000-0000-000000000001
 PLUTO_PROJECT_TOML_CONTENTS = """
 [deps]
@@ -385,5 +434,11 @@ version = "17.4.0+2"
 # ╠═252998c8-e7b9-4e30-9fef-93c1f7c790cb
 # ╟─4cc6e7e6-6c50-4960-b698-f2f2b6255c90
 # ╟─1cdb187b-cd71-4bcc-9e80-e337d4029cc9
+# ╟─ebe38999-f5a4-427d-a561-ef8e1b7d8a3f
+# ╠═31fc87ed-d8c8-454b-8223-b872ed05d23b
+# ╟─d5821a54-4e7f-45f8-9345-f922b5926031
+# ╟─7c4c70cf-93fd-437c-9768-47a597a86a46
+# ╟─d013feb3-dc69-4ff7-9de6-7b0751a222d5
+# ╟─5a16267f-a7b4-4c1d-9c42-172f4a725014
 # ╟─00000000-0000-0000-0000-000000000001
 # ╟─00000000-0000-0000-0000-000000000002
